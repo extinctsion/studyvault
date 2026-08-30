@@ -158,7 +158,7 @@ export const darkTheme: ThemeColors = {
   background: palette.slate900,
   card: palette.slate800,
   cardElevated: palette.slate700,
-  border: palette.slate700,
+  border: 'rgba(255, 255, 255, 0.08)',
   textPrimary: palette.slate50,
   textSecondary: palette.slate400,
   textMuted: palette.slate500,
@@ -174,6 +174,6 @@ export const darkTheme: ThemeColors = {
   info: palette.infoBlue,
   infoLight: 'rgba(59, 130, 246, 0.2)',
   tabBar: palette.slate900,
-  tabBarBorder: palette.slate800,
+  tabBarBorder: 'rgba(255, 255, 255, 0.08)',
   isDark: true,
 };

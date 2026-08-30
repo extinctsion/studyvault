@@ -1,15 +1,22 @@
 import * as SQLite from 'expo-sqlite';
 import { CREATE_TABLES_SQL, SEED_DATA_SQL } from './schema';
 
-let dbInstance: SQLite.SQLiteDatabase | null = null;
+let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
-export async function getDatabase(): Promise<SQLite.SQLiteDatabase> {
-  if (dbInstance) {
-    return dbInstance;
+export function getDatabase(): Promise<SQLite.SQLiteDatabase> {
+  if (!dbPromise) {
+    dbPromise = (async () => {
+      try {
+        const db = await SQLite.openDatabaseAsync('studyvault.db');
+        await initDatabase(db);
+        return db;
+      } catch (error) {
+        dbPromise = null;
+        throw error;
+      }
+    })();
   }
-  dbInstance = await SQLite.openDatabaseAsync('studyvault.db');
-  await initDatabase(dbInstance);
-  return dbInstance;
+  return dbPromise;
 }
 
 async function initDatabase(db: SQLite.SQLiteDatabase): Promise<void> {
@@ -28,3 +35,4 @@ async function initDatabase(db: SQLite.SQLiteDatabase): Promise<void> {
     console.error('Failed to initialize database:', error);
   }
 }
+

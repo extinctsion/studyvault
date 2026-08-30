@@ -20,7 +20,7 @@ export function useFocusTimer(options?: UseFocusTimerOptions) {
   // References for timestamp-based accuracy
   const startTimeRef = useRef<number | null>(null);
   const accumulatedSecondsRef = useRef<number>(0);
-  const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const timerIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isFinishedRef = useRef<boolean>(false);
 
   const totalDurationSeconds = durationMinutes * 60;
